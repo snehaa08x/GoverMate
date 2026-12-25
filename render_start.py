@@ -10,7 +10,7 @@ class HostedHandler(server.GoverMateHandler):
 
     def end_headers(self):
         self.send_header('X-Frame-Options', 'DENY')
-        self.send_header('Referrer-Policy', 'no-referrer')
+        self.send_header('Referrer-Policy', 'strict-origin-when-cross-origin')
         super().end_headers()
 
     def do_GET(self):
