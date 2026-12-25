@@ -1,0 +1,23 @@
+{
+  "name": "GoverMate – Road impact log",
+  "short_name": "GoverMate",
+  "description": "Private GPS rides and personal road impact reports.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f4f0",
+  "theme_color": "#1e3a5f",
+  "categories": [
+    "navigation",
+    "auto",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

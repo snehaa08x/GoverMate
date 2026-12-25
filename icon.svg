@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Subtle road perspective -->
+  <path d="M180 412 L236 160 L276 160 L332 412 Z" fill="#1e293b"/>
+  <line x1="256" y1="185" x2="256" y2="395" stroke="#475569" stroke-width="10" stroke-dasharray="28 24" stroke-linecap="round"/>
+  <!-- Pothole marker -->
+  <ellipse cx="256" cy="316" rx="68" ry="26" fill="#0f172a" stroke="#ef4444" stroke-width="10"/>
+  <!-- Shield / Pin -->
+  <path d="M256 78 C202 78 164 116 164 166 C164 232 256 306 256 306 C256 306 348 232 348 166 C348 116 310 78 256 78 Z" fill="url(#acc)"/>
+  <circle cx="256" cy="164" r="44" fill="#020617"/>
+  <!-- Rupee symbol -->
+  <text x="256" y="181" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="54" fill="#10b981">₹</text>
+  <!-- Indian micro tri-accent -->
+  <rect x="136" y="438" width="80" height="10" rx="5" fill="#f97316"/>
+  <rect x="216" y="438" width="80" height="10" rx="5" fill="#e2e8f0"/>
+  <rect x="296" y="438" width="80" height="10" rx="5" fill="#10b981"/>
+</svg>
