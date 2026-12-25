@@ -1,197 +1,188 @@
 <div align="center">
 
-<img src="./public/icon.svg" width="84" alt="GoverMate logo">
+<img src="./govermate-banner.svg" width="100%" alt="GoverMate — Road impact tracker. Map the bumps. Review the ride.">
 
-# GoverMate
+<br><br>
 
-**Map the bumps. Review the ride. Share the evidence.**
+<a href="https://govermate.onrender.com/"><img alt="Open live demo" src="https://img.shields.io/badge/OPEN_LIVE_DEMO-087F70?style=for-the-badge&amp;logo=render&amp;logoColor=white"></a>
+<a href="#gallery"><img alt="View screenshots" src="https://img.shields.io/badge/SCREENSHOTS-6842C2?style=for-the-badge&amp;logo=googlephotos&amp;logoColor=white"></a>
+<a href="#start"><img alt="Quick start" src="https://img.shields.io/badge/QUICK_START-1464C0?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
 
-![Version](https://img.shields.io/badge/version-2.0.0-17385C)
-![Build](https://img.shields.io/badge/build-local%20prototype-E8A23A)
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
-![Database](https://img.shields.io/badge/database-SQLite-08658B)
-![Platform](https://img.shields.io/badge/platform-PWA-13795B)
+### 🛣️ A personal road diary for bike and car journeys
 
-[Preview](#preview) · [Quick start](#quick-start) · [Try a ride](#try-a-ride) · [Architecture](#architecture) · [Testing](#testing) · [Roadmap](#roadmap)
+Record a bump, see where it happened and turn your ride into a shareable road report.
+
+**📍 GPS tracking**　 ·　 **📱 Motion sensing**　 ·　 **🗺️ Route maps**　 ·　 **📊 Ride analytics**
 
 </div>
 
-GoverMate is a progressive web app for two-wheeler riders and car drivers who want to document rough roads. It pairs GPS locations with road impacts, plots observations on a map and turns each ride into a report you can review and export.
+<a name="gallery"></a>
 
-Think of a stretch of road where you hit three bumps on the way to college. Where exactly were they? Which one felt the strongest? GoverMate keeps a record of the time, location and severity of each observation so you can answer those questions after the ride.
+## 📸 Inside GoverMate
 
-> [!IMPORTANT]
-> GoverMate is an independent prototype. A phone can register a jolt from a speed breaker, a loose mount or a pothole. Review each observation before sharing it. Impact points carry no monetary value. The app has no government affiliation and does not file claims or issue refunds.
+<table>
+<tr><td width="50%"><strong>🧭 Live Drive</strong></td><td width="50%"><strong>📊 Ride stats</strong></td></tr>
+<tr><td valign="top"><a href="./drive.png"><img src="./drive.png" width="100%" alt="Demo bike route with three logged road impacts"></a></td><td valign="top"><a href="./analytics.png"><img src="./analytics.png" width="100%" alt="Dashboard with one completed ride, three impacts and 320 points"></a></td></tr>
+<tr><td>Follow the route and mark a rough spot.</td><td>Compare severity, distance and impact points.</td></tr>
+</table>
 
-## Preview
+*Select either screenshot to enlarge it. The demo uses sample coordinates and a schematic map.*
 
-**Drive dashboard** · A demo ride with three manually logged impacts. This screenshot shows the schematic map fallback.
+## 🚦 Try your first ride
 
-![GoverMate drive dashboard with a bike profile, route and impact controls](./docs/drive.png)
+Imagine hitting three bumps on the way to college. After the ride, can you remember which one was the worst and where it happened? Try it in [the live demo](https://govermate.onrender.com/) without sharing your location.
 
-<details>
-<summary><strong>View the ride analytics dashboard</strong></summary>
+1. 👤 **Create a test account.** Pick a username without spaces, such as **Sneha_Chakure**, and a unique test password of at least 10 characters.
+2. 🏍️ **Add a bike.** Enter a model and an alias like **BLUE-01** instead of a real registration number.
+3. 🗺️ **Choose Demo GPS.** Select a city, leave automatic bumps off and press **Start Ride**.
+4. 🟡 **Mark three impacts.** Tap Small, Medium and Large once each. End the ride to see **320 points**.
+5. 📄 **Review your report.** Save notes, print to PDF or export a CSV or JSON file. Check coordinates before sharing.
 
-![Analytics showing one completed bike ride, three observations and 320 points](./docs/analytics.png)
+> [!WARNING]
+> The free Render demo uses temporary storage. Accounts and rides can disappear when the service sleeps or restarts. Use sample data and export any reports you want to keep.
 
-</details>
+## ✨ What you can do
 
-## What you can do
-
-| During a ride | After a ride |
+| Feature | How it works |
 | --- | --- |
-| Choose a bike or car profile and a demo route or device GPS. | Review the route and observations on a map. |
-| Mark small, medium or large impacts manually. | Filter map pins by vehicle type and severity. |
-| Enable optional motion sensing on a compatible device. | Compare impact counts and scores across completed rides. |
-| Follow distance, duration and speed in the dashboard or full-screen car view. | Save notes, print to PDF, export CSV or JSON, or prepare an email draft. |
+| 📍 **Real GPS** | Follow a route with browser location permission and a reliable position fix. |
+| 📱 **Phone sensor** | Flag possible road impacts using a compatible device’s accelerometer. |
+| 🗺️ **Live tracking map** | Filter recorded spots by vehicle type and impact severity. |
+| 🚘 **Car display** | Switch to a full-screen dashboard with large controls and optional voice alerts. |
+| 🌗 **Light and dark modes** | Choose the dashboard theme that suits your screen. |
+| 📑 **Personal reports** | Reopen past rides, add notes or prepare an email draft. Photos are preview-only. |
+| 🔐 **Separate profiles** | Keep each account’s ride history in its own SQLite database. |
 
-The **car view** is a full-screen browser layout. Vehicle profiles are selected manually. This build does not pair with Bluetooth, OBD-II or Android Auto.
+### 🎯 How impact points work
 
-## Quick start
+| Vehicle | 🟡 Small | 🟠 Medium | 🔴 Large | One of each |
+| :--- | ---: | ---: | ---: | ---: |
+| 🏍️ Bike | 70 | 100 | 150 | **320 pts** |
+| 🚗 Car | 100 | 150 | 200 | **450 pts** |
 
-You need **Python 3.10 or later** with SQLite support and a modern browser. The server uses the Python standard library, so there are no pip packages or frontend build steps.
+Points are fixed weights for comparing similar journeys. A longer trip can collect more points simply because it covers more distance. The dashboard includes both demo and GPS rides.
 
-### Windows
+> [!NOTE]
+> GoverMate is an independent prototype. A speed breaker or loose phone mount can trigger a sensor reading. Observations need review. Points have no cash value and the app does not submit government claims, issue fines or provide tax refunds.
 
-1. Download and extract the project or clone the repository.
-2. Open the folder containing `server.py` and double-click **`start.bat`**.
-3. Keep the terminal open and visit [127.0.0.1:8082](http://127.0.0.1:8082) if the browser does not open automatically.
+## 🧰 Built with
 
-### From a terminal
+<p align="center">
+<img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white">
+<img alt="CSS" src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&amp;logo=css&amp;logoColor=white">
+<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=171717">
+<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white">
+<img alt="SQLite" src="https://img.shields.io/badge/SQLite-075985?style=for-the-badge&amp;logo=sqlite&amp;logoColor=white">
+<img alt="Leaflet" src="https://img.shields.io/badge/Leaflet-228B48?style=for-the-badge&amp;logo=leaflet&amp;logoColor=white">
+<img alt="PWA" src="https://img.shields.io/badge/PWA-5A0FC8?style=for-the-badge&amp;logo=pwa&amp;logoColor=white">
+</p>
 
-Run the following command from the directory containing `server.py`.
+### ⚙️ From a bump to a report
 
-```bash
-python server.py
-```
-
-On macOS or Linux, use `python3 server.py` if needed. Open [GoverMate locally](http://127.0.0.1:8082). Press **Ctrl+C** in the terminal to stop the server.
-
-> [!TIP]
-> Use the server URL to open the app. Double-clicking `index.html` skips the Python API used for sign-in and saving rides.
-
-## Try a ride
-
-You can complete this walkthrough on a laptop without a GPS sensor.
-
-1. **Create an account.** Pick a username such as `Sneha_Chakure` and a unique password of 10–128 characters. Select **Create account** the first time.
-2. **Add a vehicle.** Choose **Bike**, enter a model and use an alias such as `BLUE-01`. Save the profile.
-3. **Choose Demo GPS.** Select a city and leave automatic bump simulation off.
-4. **Start Ride.** Mark **Small**, **Medium** and **Large** once each. End the ride.
-5. **Check the report.** You should see three observations and **320 points**. Add notes and save the report locally.
-6. **Export or share.** Use Print / Save PDF, CSV or JSON. For email, review the coordinates, add a verified recipient and attach any photos yourself. Photo previews are temporary.
-
-### How the score works
-
-Each impact adds a fixed number of points based on the selected vehicle and severity.
-
-| Profile | Small | Medium | Large | One of each |
-| --- | ---: | ---: | ---: | ---: |
-| Bike | 70 | 100 | 150 | **320** |
-| Car | 100 | 150 | 200 | **450** |
-
-The score summarizes recorded impacts. Longer routes can accumulate more points simply because they cover more distance. Compare similar journeys using the same vehicle type. Demo rides are labelled and contribute to the dashboard totals.
-
-## Device GPS and motion sensing
-
-| Demo GPS | Real GPS |
-| --- | --- |
-| Follows a sample route. | Uses the browser's Geolocation API with permission. |
-| Optional automatic bumps are off by default. | Simulated bumps are disabled. |
-| Works for a desktop walkthrough. | Needs a reliable position fix. Phone motion sensing is optional. |
-
-The default server listens only on the computer running it. A phone on the same Wi-Fi cannot reach the laptop through `127.0.0.1`. Physical phone testing needs a reachable secure origin, typically HTTPS, and device permissions. Keep the app in the foreground.
-
-> [!CAUTION]
-> Set up the app while parked. Let a passenger handle manual controls during a ride. Sensor accuracy and background operation still need physical device testing.
-
-## Architecture
-
-```mermaid
+~~~mermaid
 flowchart TD
     A[Demo route] --> D[Ride dashboard]
     B[Device GPS and motion] --> D
     C[Manual observations] --> D
-    D --> E[Python HTTP API]
-    E --> F[(SQLite accounts and sessions)]
-    E --> G[(Per-user ride database)]
-    G --> E
-    E --> H[Reports and analytics]
-    H --> I[PDF, CSV and JSON]
-```
+    D --> E[Python API]
+    E --> F[(SQLite ride history)]
+    F --> G[Reports and analytics]
+    G --> H[PDF, CSV or JSON]
+    classDef input fill:#DBEAFE,stroke:#2563EB,color:#172554
+    classDef app fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef data fill:#EDE9FE,stroke:#7C3AED,color:#3B0764
+    classDef output fill:#FEF3C7,stroke:#D97706,color:#78350F
+    class A,B,C input
+    class D,E app
+    class F data
+    class G,H output
+~~~
 
-| Layer | Implementation |
+<a name="start"></a>
+
+## 🚀 Run locally
+
+Install **Python 3.10+** with SQLite support. The server uses the standard library. No pip packages or frontend compilation are needed.
+
+~~~bash
+git clone https://github.com/snehaa08x/GoverMate.git
+cd GoverMate
+python render_start.py
+~~~
+
+Open **[http://127.0.0.1:8082](http://127.0.0.1:8082)**. On macOS or Linux, use *python3* if needed. Press **Ctrl+C** to stop the server.
+
+> [!TIP]
+> This repository places the browser files at the top level. The [Render launcher](./render_start.py) assembles them into the folders the app expects. It listens on all network interfaces, so use it on a trusted network. The original Windows launcher expects a separate public folder.
+
+<details>
+<summary><strong>📂 Explore the source files</strong></summary>
+
+| Area | Files |
 | --- | --- |
-| Interface | HTML, CSS and JavaScript modules with light and dark themes |
-| Maps | Leaflet and OpenStreetMap tiles with a schematic Canvas fallback |
-| Device features | Geolocation, DeviceMotion, Web Audio and speech synthesis |
-| Server | Python HTTP handlers for accounts, vehicles, rides and reports |
-| Storage | SQLite with separate profile databases and salted password hashes |
-| PWA | Web app manifest and service worker for caching interface files |
+| Interface | [HTML](./index.html) · [CSS](./styles.css) |
+| Ride controls and API calls | [app.js](./app.js) · [api.js](./api.js) |
+| Sensors and demo routes | [sensors.js](./sensors.js) · [config.js](./config.js) |
+| Maps and analytics | [map.js](./map.js) · [charts.js](./charts.js) |
+| Reports and exports | [receipt.js](./receipt.js) |
+| Accounts, scoring and storage | [server.py](./server.py) |
+| Hosting | [render_start.py](./render_start.py) |
+| PWA | [Manifest](./manifest.json) · [Service worker](./sw.js) |
 
-### Project guide
+</details>
 
-| File | Where to look |
-| --- | --- |
-| [server.py](./server.py) | Authentication, database schema, scoring and API routes |
-| [public/index.html](./public/index.html) · [styles.css](./public/css/styles.css) | Screens, forms, mobile layout and print styles |
-| [app.js](./public/js/app.js) · [api.js](./public/js/api.js) | Ride lifecycle, session handling and server requests |
-| [config.js](./public/js/config.js) · [sensors.js](./public/js/sensors.js) | Demo routes, impact categories and motion thresholds |
-| [map.js](./public/js/map.js) · [charts.js](./public/js/charts.js) | Map markers and dashboard charts |
-| [receipt.js](./public/js/receipt.js) | Personal reports, downloads and email drafts |
-| [sw.js](./public/sw.js) · [manifest.json](./public/manifest.json) | App shell caching and installation metadata |
-| [test_server.py](./test_server.py) | Backend regression checks |
+<details>
+<summary><strong>🧪 Run the backend tests</strong></summary>
 
-## Testing
-
-Run the tests from the project folder.
-
-```bash
+~~~bash
 python -B test_server.py
-```
+~~~
 
-The tests use temporary databases and in-process HTTP requests. They cover account separation, vehicle registration, invalid coordinates, simulated events in GPS mode, score calculation, locked completed rides, authority selection, logout and account deletion.
+[The tests](./test_server.py) use temporary databases to check account separation, vehicle registration, invalid coordinates, GPS simulation restrictions, scoring, completed ride protection and report selection.
 
-Expected output for a successful run
-
-```text
+~~~text
 bike 320 OK
 car 450 OK
 All regression checks passed
-```
+~~~
 
-For a browser check, repeat the demo ride, reopen the saved report and compare its points with the dashboard. Then deny location access in Real GPS mode and confirm that the app stays idle.
+These checks do not measure real phone sensor accuracy.
 
-## Privacy and data storage
+</details>
 
-- Account and ride databases live in `private/` on the server computer. The database files are unencrypted. Keep them out of Git and any public ZIP.
-- Use a vehicle alias. Review exported locations and timestamps before sharing a report or opening a public issue.
-- The map provider can receive tile requests for the area being viewed. Fonts and map libraries can also contact external services.
-- Deleting an account removes its local profile and sessions. Previously exported files and older project versions remain separate.
-- See the [in-app privacy notice](./public/privacy.html) for details.
+<details>
+<summary><strong>📡 GPS, privacy and troubleshooting</strong></summary>
 
-## Troubleshooting
+- **No GPS fix?** Allow location access and try outdoors on a phone. The app waits up to 12 seconds for a location with reported accuracy of 60 metres or better.
+- **Testing on mobile?** Use [the HTTPS site](https://govermate.onrender.com/) and keep the app in the foreground. The laptop’s loopback address will not work from a phone.
+- **Grid instead of streets?** The app can show a schematic fallback when the map library is unavailable. Check connectivity and reload.
+- **Unable to save?** The service worker caches interface files. Saving rides still requires the backend.
+- **Protect your data.** Keep the private database directory out of Git. Database files are unencrypted. External tile requests can reveal your approximate viewing area. Review the [privacy notice](https://govermate.onrender.com/privacy.html).
+- **Use while parked or as a passenger.** Manual vehicle selection does not connect to Bluetooth, OBD-II or Android Auto.
 
-| Problem | What to try |
-| --- | --- |
-| Username rejected | Use 3–40 letters A–Z, digits, dots, underscores or hyphens. Replace spaces with underscores. |
-| App cannot save | Check that the Python server is still running. Cached screens do not provide offline database writes. |
-| Map looks like a grid | The schematic fallback is active. Check your internet connection and reload. |
-| Real GPS cannot start | Allow location access, check the secure origin and wait for a more accurate fix. |
-| Browser closed during a ride | Sign in again. If prompted, save a partial report. Only previously saved observations can be recovered. |
+</details>
 
-## Roadmap
+## 🌱 Roadmap
 
-- [ ] Measure false detections on speed breakers and uneven surfaces across different phone mounts.
-- [ ] Group repeated observations of the same road hazard.
-- [ ] Separate demo and device rides in analytics.
-- [ ] Add Marathi and Hindi interfaces.
-- [ ] Prepare secure hosting and an Android build for closed testing.
+- [ ] 📡 Show location accuracy and explain GPS timeouts.
+- [ ] 🧪 Test sensor thresholds across phone mounts and speed breakers.
+- [ ] 🗺️ Group repeat observations at the same location.
+- [ ] 📊 Separate demo rides from device GPS statistics.
+- [ ] 🌐 Add Marathi and Hindi interfaces.
+- [ ] 📲 Prepare persistent hosting and an Android test release.
 
-## Contributing
+## 🤝 Contribute
 
-For a bug report, include your device, browser, GPS mode, steps to reproduce and expected result. Use a demo route or remove personal details from screenshots. For a code change, run the regression checks and describe the browser flow you tested.
+Found a bug? [Open an issue](https://github.com/snehaa08x/GoverMate/issues) with your browser, device, GPS mode and steps to reproduce it. Please remove personal details and exact locations from screenshots.
 
 ---
 
-Developed by **Sneha Chakure** · Built with [Leaflet](https://leafletjs.com/) and map data from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+<div align="center">
+
+### 👩‍💻 Built by [Sneha Chakure](https://github.com/snehaa08x)
+
+**🇮🇳 GoverMate · v2.0**　|　[🟢 Live demo](https://govermate.onrender.com/)　|　[📸 Screenshots](#gallery)
+
+Maps by [Leaflet](https://leafletjs.com/) with data from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+</div>
