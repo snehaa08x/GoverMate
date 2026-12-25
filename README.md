@@ -21,7 +21,7 @@ Record a bump, see where it happened and turn your ride into a shareable road re
 ## 📸 Inside GoverMate
 
 <table>
-<tr><td width="50%"><strong>🧭 Live Drive</strong></td><td width="50%"><strong>📊 Ride stats</strong></td></tr>
+<tr><td width="50%"><strong>🧭 Live Drive</strong></td><td width="50%"><strong>📊 Ride starts</strong></td></tr>
 <tr><td valign="top"><a href="./drive.png"><img src="./drive.png" width="100%" alt="Demo bike route with three logged road impacts"></a></td><td valign="top"><a href="./analytics.png"><img src="./analytics.png" width="100%" alt="Dashboard with one completed ride, three impacts and 320 points"></a></td></tr>
 <tr><td>Follow the route and mark a rough spot.</td><td>Compare severity, distance and impact points.</td></tr>
 </table>
